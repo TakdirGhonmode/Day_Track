@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+
+    <!-- DayTrack core palette -->
+    <color name="dt_background">#101713</color>
+    <color name="dt_card">#1C2821</color>
+    <color name="dt_card_alt">#243329</color>
+    <color name="dt_nav_background">#16201B</color>
+    <color name="dt_accent">#4ADE80</color>
+    <color name="dt_on_accent">#08210F</color>
+    <color name="dt_text_primary">#FFFFFF</color>
+    <color name="dt_text_secondary">#A3B5A9</color>
+    <color name="dt_stroke">#2E3E35</color>
+    <color name="dt_divider">#2A3A31</color>
+
+    <!-- Task status colors -->
+    <color name="dt_status_completed">#4ADE80</color>
+    <color name="dt_status_pending">#F5A623</color>
+    <color name="dt_status_missed">#EF5350</color>
+    <color name="dt_status_rescheduled">#FFC857</color>
+
+    <!-- Status badge backgrounds and text -->
+    <color name="dt_badge_completed_bg">#1F5C3A</color>
+    <color name="dt_badge_completed_text">#A7F3C4</color>
+    <color name="dt_badge_pending_bg">#6B4F16</color>
+    <color name="dt_badge_pending_text">#FFD58A</color>
+    <color name="dt_badge_missed_bg">#B83A3A</color>
+    <color name="dt_badge_missed_text">#FFFFFF</color>
+    <color name="dt_badge_rescheduled_bg">#5E4A12</color>
+    <color name="dt_badge_rescheduled_text">#FFD58A</color>
+</resources>

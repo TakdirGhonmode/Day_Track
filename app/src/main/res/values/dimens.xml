@@ -1,0 +1,14 @@
+<resources>
+    <dimen name="fab_margin">16dp</dimen>
+
+    <!-- DayTrack design system -->
+    <dimen name="dt_screen_margin">20dp</dimen>
+    <dimen name="dt_card_radius">16dp</dimen>
+    <dimen name="dt_card_padding">16dp</dimen>
+    <dimen name="dt_spacing_small">8dp</dimen>
+    <dimen name="dt_spacing_medium">12dp</dimen>
+    <dimen name="dt_spacing_large">24dp</dimen>
+    <dimen name="dt_button_height">56dp</dimen>
+    <dimen name="dt_button_radius">14dp</dimen>
+    <dimen name="dt_badge_radius">14dp</dimen>
+</resources>

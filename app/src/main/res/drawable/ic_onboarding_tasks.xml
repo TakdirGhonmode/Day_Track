@@ -1,0 +1,137 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="220dp"
+    android:height="220dp"
+    android:viewportWidth="220"
+    android:viewportHeight="220">
+
+    <!-- Clock in background -->
+    <path
+        android:fillColor="#1C2821"
+        android:strokeColor="#2E3E35"
+        android:strokeWidth="3"
+        android:pathData="M65,75 m-30,0 a30,30 0 1,1 60,0 a30,30 0 1,1 -60,0" />
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#A3B5A9"
+        android:strokeWidth="3"
+        android:strokeLineCap="round"
+        android:pathData="M65,75 V58 M65,75 L75,75" />
+
+    <!-- Calendar sheet top right -->
+    <path
+        android:fillColor="#243329"
+        android:strokeColor="#2E3E35"
+        android:strokeWidth="3"
+        android:pathData="M115,60 H165 A8,8 0 0,1 173,68 V105 A8,8 0 0,1 165,113 H115 A8,8 0 0,1 107,105 V68 A8,8 0 0,1 115,60 Z" />
+    <path
+        android:fillColor="#EF5350"
+        android:pathData="M107,68 C107,63.58 110.58,60 115,60 H165 C169.42,60 173,63.58 173,68 V74 H107 Z" />
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#4ADE80"
+        android:strokeWidth="4"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M128,92 L137,100 L154,83" />
+
+    <!-- Main central clipboard -->
+    <path
+        android:fillColor="#1C2821"
+        android:strokeColor="#2E3E35"
+        android:strokeWidth="3.5"
+        android:pathData="M75,65 H145 A12,12 0 0,1 157,77 V165 A12,12 0 0,1 145,177 H75 A12,12 0 0,1 63,165 V77 A12,12 0 0,1 75,65 Z" />
+
+    <!-- Clipboard top clip -->
+    <path
+        android:fillColor="#2E3E35"
+        android:pathData="M95,57 H125 A4,4 0 0,1 129,61 V69 A4,4 0 0,1 125,73 H95 A4,4 0 0,1 91,69 V61 A4,4 0 0,1 95,57 Z" />
+    <path
+        android:fillColor="#101713"
+        android:pathData="M104,61 H116 A3,3 0 0,1 119,64 V65 H101 V64 A3,3 0 0,1 104,61 Z" />
+
+    <!-- Checklist item 1 (checked) -->
+    <path
+        android:fillColor="#243329"
+        android:strokeColor="#4ADE80"
+        android:strokeWidth="2"
+        android:pathData="M78,92 H90 A2,2 0 0,1 92,94 V102 A2,2 0 0,1 90,104 H78 A2,2 0 0,1 76,102 V94 A2,2 0 0,1 78,92 Z" />
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#4ADE80"
+        android:strokeWidth="2.5"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M79,98 L83,101 L89,94" />
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="3"
+        android:strokeLineCap="round"
+        android:pathData="M100,98 H142" />
+
+    <!-- Checklist item 2 (checked) -->
+    <path
+        android:fillColor="#243329"
+        android:strokeColor="#4ADE80"
+        android:strokeWidth="2"
+        android:pathData="M78,115 H90 A2,2 0 0,1 92,117 V125 A2,2 0 0,1 90,127 H78 A2,2 0 0,1 76,125 V117 A2,2 0 0,1 78,115 Z" />
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#4ADE80"
+        android:strokeWidth="2.5"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M79,121 L83,124 L89,117" />
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="3"
+        android:strokeLineCap="round"
+        android:pathData="M100,121 H135" />
+
+    <!-- Checklist item 3 (unchecked) -->
+    <path
+        android:fillColor="#243329"
+        android:strokeColor="#A3B5A9"
+        android:strokeWidth="2"
+        android:pathData="M78,138 H90 A2,2 0 0,1 92,140 V148 A2,2 0 0,1 90,150 H78 A2,2 0 0,1 76,148 V140 A2,2 0 0,1 78,138 Z" />
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#A3B5A9"
+        android:strokeWidth="3"
+        android:strokeLineCap="round"
+        android:pathData="M100,144 H138" />
+
+    <!-- Foreground mini checklist sheet bottom right -->
+    <path
+        android:fillColor="#16201B"
+        android:strokeColor="#4ADE80"
+        android:strokeWidth="2"
+        android:pathData="M125,120 H165 A6,6 0 0,1 171,126 V175 A6,6 0 0,1 165,181 H125 A6,6 0 0,1 119,175 V126 A6,6 0 0,1 125,120 Z" />
+    <path
+        android:fillColor="#4ADE80"
+        android:pathData="M126,134 A4,4 0 1,1 134,134 A4,4 0 1,1 126,134 Z" />
+    <path
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="2"
+        android:strokeLineCap="round"
+        android:pathData="M138,134 H162" />
+
+    <path
+        android:fillColor="#4ADE80"
+        android:pathData="M126,149 A4,4 0 1,1 134,149 A4,4 0 1,1 126,149 Z" />
+    <path
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="2"
+        android:strokeLineCap="round"
+        android:pathData="M138,149 H158" />
+
+    <path
+        android:fillColor="#4ADE80"
+        android:pathData="M126,164 A4,4 0 1,1 134,164 A4,4 0 1,1 126,164 Z" />
+    <path
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="2"
+        android:strokeLineCap="round"
+        android:pathData="M138,164 H154" />
+</vector>

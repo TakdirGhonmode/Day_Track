@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  item_schedule_task.xml — REDESIGNED timeline task card
+  Used directly by ScheduleActivity (not via adapter).
+  Reference: status-tinted card with left accent bar,
+  category icon, title, time range, status badge.
+  Note: tv_schedule_time, btn_schedule_more, view_timeline_dot
+  are kept as hidden views so ScheduleAdapter.java compiles.
+-->
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/card_schedule_task"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="horizontal"
+    android:background="@drawable/bg_schedule_card_completed"
+    android:padding="0dp">
+
+    <!-- Hidden compatibility views for ScheduleAdapter -->
+    <TextView android:id="@+id/tv_schedule_time"
+        android:layout_width="0dp" android:layout_height="0dp"
+        android:visibility="gone" />
+    <ImageView android:id="@+id/btn_schedule_more"
+        android:layout_width="0dp" android:layout_height="0dp"
+        android:visibility="gone" />
+    <View android:id="@+id/view_timeline_dot"
+        android:layout_width="0dp" android:layout_height="0dp"
+        android:visibility="gone" />
+
+    <!-- Left accent bar (4dp wide, color set programmatically) -->
+    <View
+        android:id="@+id/view_accent_bar"
+        android:layout_width="4dp"
+        android:layout_height="match_parent"
+        android:background="#4ADE80" />
+
+    <!-- Card content area -->
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:orientation="vertical"
+        android:paddingLeft="12dp"
+        android:paddingRight="12dp"
+        android:paddingTop="12dp"
+        android:paddingBottom="12dp">
+
+        <!-- Row 1: Category icon + title -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
+
+            <!-- Category circle icon -->
+            <FrameLayout
+                android:id="@+id/frame_cat_icon"
+                android:layout_width="32dp"
+                android:layout_height="32dp"
+                android:background="@drawable/bg_cat_code">
+                <ImageView
+                    android:id="@+id/iv_cat_icon"
+                    android:layout_width="18dp"
+                    android:layout_height="18dp"
+                    android:layout_gravity="center"
+                    android:src="@drawable/ic_cat_code" />
+            </FrameLayout>
+
+            <TextView
+                android:id="@+id/tv_schedule_title"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginLeft="10dp"
+                android:text="Task Name"
+                android:textColor="#FFFFFF"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                android:fontFamily="@font/inter_semibold"
+                android:maxLines="1"
+                android:ellipsize="end" />
+
+        </LinearLayout>
+
+        <!-- Row 2: Time range -->
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:layout_marginTop="6dp"
+            android:layout_marginLeft="42dp">
+
+            <ImageView
+                android:layout_width="13dp"
+                android:layout_height="13dp"
+                android:src="@drawable/ic_time_clock" />
+
+            <TextView
+                android:id="@+id/tv_schedule_time_range"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="6dp"
+                android:text="10:00 AM - 11:30 AM"
+                android:textColor="#A3B5A9"
+                android:textSize="11sp"
+                android:fontFamily="@font/inter_regular" />
+
+        </LinearLayout>
+
+        <!-- Row 3: Status badge -->
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:layout_marginTop="6dp"
+            android:layout_marginLeft="42dp">
+
+            <ImageView
+                android:id="@+id/iv_schedule_status_icon"
+                android:layout_width="14dp"
+                android:layout_height="14dp"
+                android:src="@drawable/ic_status_done_circle" />
+
+            <TextView
+                android:id="@+id/tv_schedule_status"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="5dp"
+                android:text="Completed"
+                android:textColor="#4ADE80"
+                android:textSize="11sp"
+                android:fontFamily="@font/inter_medium" />
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+</LinearLayout>

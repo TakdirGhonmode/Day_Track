@@ -1,0 +1,76 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="150dp"
+    android:height="150dp"
+    android:viewportWidth="150"
+    android:viewportHeight="150">
+
+    <!-- Ambient circular halo glow -->
+    <path
+        android:fillColor="#154ADE80"
+        android:pathData="M75,75 m-55,0 a55,55 0 1,1 110,0 a55,55 0 1,1 -110,0" />
+
+    <!-- Thin glowing orbit ring outline in background -->
+    <path
+        android:strokeColor="#254ADE80"
+        android:strokeWidth="1.5"
+        android:pathData="M75,75 m-58,0 a58,58 0 1,1 116,0 a58,58 0 1,1 -116,0" />
+
+    <!-- Subtle horizontal speed lines -->
+    <path
+        android:strokeColor="#404ADE80"
+        android:strokeWidth="1.5"
+        android:strokeLineCap="round"
+        android:pathData="M15,68 L32,68 M118,52 L135,52 M22,82 L38,82 M112,98 L126,98" />
+
+    <!-- Calendar Backplate Glow -->
+    <path
+        android:fillColor="#1E382B"
+        android:strokeColor="#3E6B4F"
+        android:strokeWidth="2"
+        android:pathData="M52,42 H98 A14,14 0 0,1 112,56 V100 A14,14 0 0,1 98,114 H52 A14,14 0 0,1 38,100 V56 A14,14 0 0,1 52,42 Z" />
+
+    <!-- Calendar Main Filled Card with Emerald Tone -->
+    <path
+        android:fillColor="#1F5C3A"
+        android:strokeColor="#4ADE80"
+        android:strokeWidth="2.5"
+        android:pathData="M54,44 H96 A12,12 0 0,1 108,56 V98 A12,12 0 0,1 96,110 H54 A12,12 0 0,1 42,98 V56 A12,12 0 0,1 54,44 Z" />
+
+    <!-- Calendar Top Binder Loops -->
+    <path
+        android:fillColor="#101713"
+        android:strokeColor="#4ADE80"
+        android:strokeWidth="3.5"
+        android:strokeLineCap="round"
+        android:pathData="M56,36 V48 M94,36 V48" />
+
+    <!-- Calendar Top Header Accent Line -->
+    <path
+        android:strokeColor="#304ADE80"
+        android:strokeWidth="1.5"
+        android:pathData="M43,58 H107" />
+
+    <!-- Calendar Central Checkmark -->
+    <path
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="6"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M58,78 L69,89 L92,64" />
+
+    <!-- Foreground 3D Orbital Swoosh Ring (wrapping diagonally around the calendar) -->
+    <!-- Front loop passing across bottom-left to center-right -->
+    <path
+        android:strokeColor="#4ADE80"
+        android:strokeWidth="4.5"
+        android:strokeLineCap="round"
+        android:pathData="M32,96 C30,105 48,112 70,108 C96,104 120,84 126,62 C129,50 125,44 116,42" />
+
+    <!-- Orbital ring highlight (bright inner core) -->
+    <path
+        android:strokeColor="#A7F3C4"
+        android:strokeWidth="2"
+        android:strokeLineCap="round"
+        android:pathData="M36,98 C46,107 72,106 95,96 C115,84 123,68 125,58" />
+
+</vector>

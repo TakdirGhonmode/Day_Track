@@ -1,0 +1,914 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  activity_add_task.xml
+  Create New Task screen — DayTrack Phase 2
+  Sections:
+    1. Top bar: back arrow + green check + "Create New Task" + 3-dot
+    2. Task Name field (required *)
+    3. Description field (0/500)
+    4. Category chips: Study, Work, Health, Personal, Other
+    5. Schedule: Start Time + End Time (AM/PM pickers)
+    6. Repeat: Day chips Mon-Sun + "Every day" toggle
+    7. Reminder: toggle + "At task start" row + Customize Reminder btn
+    8. Save Task button (green pill)
+    9. Cancel text
+-->
+<androidx.core.widget.NestedScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#101713"
+    android:fillViewport="true"
+    android:overScrollMode="never">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingBottom="40dp">
+
+        <!-- ===== TOP BAR ===== -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:paddingLeft="16dp"
+            android:paddingRight="16dp"
+            android:paddingTop="52dp"
+            android:paddingBottom="20dp">
+
+            <!-- Back arrow -->
+            <ImageView
+                android:id="@+id/btn_back"
+                android:layout_width="36dp"
+                android:layout_height="36dp"
+                android:src="@drawable/ic_arrow_left"
+                android:clickable="true"
+                android:focusable="true"
+                android:padding="6dp" />
+
+            <!-- Green check icon -->
+            <ImageView
+                android:layout_width="26dp"
+                android:layout_height="26dp"
+                android:layout_marginLeft="6dp"
+                android:src="@drawable/ic_daytrack_logo" />
+
+            <!-- Title -->
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginLeft="8dp"
+                android:text="Create New Task"
+                android:textColor="#FFFFFF"
+                android:textSize="18sp"
+                android:textStyle="bold"
+                android:fontFamily="@font/inter_bold" />
+
+            <!-- 3-dot menu -->
+            <ImageView
+                android:id="@+id/btn_add_task_more"
+                android:layout_width="32dp"
+                android:layout_height="32dp"
+                android:src="@drawable/ic_more_vert"
+                android:clickable="true"
+                android:focusable="true"
+                android:padding="4dp" />
+
+        </LinearLayout>
+
+        <!-- ===== TASK NAME ===== -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingLeft="20dp"
+            android:paddingRight="20dp"
+            android:paddingBottom="16dp">
+
+            <!-- Label row -->
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:paddingBottom="8dp">
+
+                <ImageView
+                    android:layout_width="18dp"
+                    android:layout_height="18dp"
+                    android:src="@drawable/ic_task_name_icon" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginLeft="8dp"
+                    android:text="Task Name"
+                    android:textColor="#FFFFFF"
+                    android:textSize="14sp"
+                    android:textStyle="bold"
+                    android:fontFamily="@font/inter_semibold" />
+
+                <!-- Required asterisk -->
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginLeft="4dp"
+                    android:text="*"
+                    android:textColor="#EF4444"
+                    android:textSize="14sp" />
+
+            </LinearLayout>
+
+            <!-- Input field -->
+            <EditText
+                android:id="@+id/et_task_name"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:background="@drawable/bg_input_field"
+                android:hint="e.g. DSA Practice"
+                android:textColorHint="#4A5D53"
+                android:textColor="#FFFFFF"
+                android:textSize="15sp"
+                android:fontFamily="@font/inter_regular"
+                android:paddingLeft="16dp"
+                android:paddingRight="16dp"
+                android:inputType="textCapSentences"
+                android:maxLines="1"
+                android:imeOptions="actionNext"
+                android:singleLine="true" />
+
+        </LinearLayout>
+
+        <!-- ===== DESCRIPTION ===== -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingLeft="20dp"
+            android:paddingRight="20dp"
+            android:paddingBottom="16dp">
+
+            <!-- Label row -->
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:paddingBottom="8dp">
+
+                <ImageView
+                    android:layout_width="18dp"
+                    android:layout_height="18dp"
+                    android:src="@drawable/ic_task_name_icon" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginLeft="8dp"
+                    android:text="Description"
+                    android:textColor="#FFFFFF"
+                    android:textSize="14sp"
+                    android:textStyle="bold"
+                    android:fontFamily="@font/inter_semibold" />
+
+            </LinearLayout>
+
+            <!-- Description box (multiline) -->
+            <FrameLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_input_field">
+
+                <EditText
+                    android:id="@+id/et_description"
+                    android:layout_width="match_parent"
+                    android:layout_height="100dp"
+                    android:background="@null"
+                    android:hint="What do you want to achieve?"
+                    android:textColorHint="#4A5D53"
+                    android:textColor="#FFFFFF"
+                    android:textSize="14sp"
+                    android:fontFamily="@font/inter_regular"
+                    android:padding="14dp"
+                    android:gravity="top|start"
+                    android:inputType="textMultiLine|textCapSentences"
+                    android:maxLength="500"
+                    android:maxLines="4" />
+
+                <!-- Character counter -->
+                <TextView
+                    android:id="@+id/tv_char_count"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="bottom|end"
+                    android:padding="8dp"
+                    android:text="0/500"
+                    android:textColor="#4A5D53"
+                    android:textSize="11sp"
+                    android:fontFamily="@font/inter_regular" />
+
+            </FrameLayout>
+
+        </LinearLayout>
+
+        <!-- ===== CATEGORY ===== -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingLeft="20dp"
+            android:paddingRight="20dp"
+            android:paddingBottom="16dp">
+
+            <!-- Label -->
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:paddingBottom="12dp">
+
+                <ImageView
+                    android:layout_width="18dp"
+                    android:layout_height="18dp"
+                    android:src="@drawable/ic_category_tag" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginLeft="8dp"
+                    android:text="Category"
+                    android:textColor="#FFFFFF"
+                    android:textSize="14sp"
+                    android:textStyle="bold"
+                    android:fontFamily="@font/inter_semibold" />
+
+            </LinearLayout>
+
+            <!-- Category chips row -->
+            <HorizontalScrollView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:scrollbars="none">
+
+                <LinearLayout
+                    android:id="@+id/layout_category_chips"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+
+                    <!-- Study chip -->
+                    <LinearLayout
+                        android:id="@+id/chip_cat_study"
+                        android:layout_width="wrap_content"
+                        android:layout_height="38dp"
+                        android:layout_marginEnd="8dp"
+                        android:background="@drawable/bg_chip_selected"
+                        android:gravity="center"
+                        android:orientation="horizontal"
+                        android:paddingLeft="14dp"
+                        android:paddingRight="14dp"
+                        android:clickable="true"
+                        android:focusable="true">
+
+                        <ImageView
+                            android:layout_width="16dp"
+                            android:layout_height="16dp"
+                            android:layout_marginEnd="6dp"
+                            android:src="@drawable/ic_cat_study" />
+
+                        <TextView
+                            android:id="@+id/tv_chip_study"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Study"
+                            android:textColor="#101713"
+                            android:textSize="13sp"
+                            android:textStyle="bold"
+                            android:fontFamily="@font/inter_semibold" />
+
+                    </LinearLayout>
+
+                    <!-- Work chip -->
+                    <LinearLayout
+                        android:id="@+id/chip_cat_work"
+                        android:layout_width="wrap_content"
+                        android:layout_height="38dp"
+                        android:layout_marginEnd="8dp"
+                        android:background="@drawable/bg_chip_unselected"
+                        android:gravity="center"
+                        android:orientation="horizontal"
+                        android:paddingLeft="14dp"
+                        android:paddingRight="14dp"
+                        android:clickable="true"
+                        android:focusable="true">
+
+                        <ImageView
+                            android:layout_width="16dp"
+                            android:layout_height="16dp"
+                            android:layout_marginEnd="6dp"
+                            android:src="@drawable/ic_cat_work" />
+
+                        <TextView
+                            android:id="@+id/tv_chip_work"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Work"
+                            android:textColor="#A3B5A9"
+                            android:textSize="13sp"
+                            android:fontFamily="@font/inter_regular" />
+
+                    </LinearLayout>
+
+                    <!-- Health chip -->
+                    <LinearLayout
+                        android:id="@+id/chip_cat_health"
+                        android:layout_width="wrap_content"
+                        android:layout_height="38dp"
+                        android:layout_marginEnd="8dp"
+                        android:background="@drawable/bg_chip_unselected"
+                        android:gravity="center"
+                        android:orientation="horizontal"
+                        android:paddingLeft="14dp"
+                        android:paddingRight="14dp"
+                        android:clickable="true"
+                        android:focusable="true">
+
+                        <ImageView
+                            android:layout_width="16dp"
+                            android:layout_height="16dp"
+                            android:layout_marginEnd="6dp"
+                            android:src="@drawable/ic_cat_health" />
+
+                        <TextView
+                            android:id="@+id/tv_chip_health"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Health"
+                            android:textColor="#A3B5A9"
+                            android:textSize="13sp"
+                            android:fontFamily="@font/inter_regular" />
+
+                    </LinearLayout>
+
+                    <!-- Personal chip -->
+                    <LinearLayout
+                        android:id="@+id/chip_cat_personal"
+                        android:layout_width="wrap_content"
+                        android:layout_height="38dp"
+                        android:layout_marginEnd="8dp"
+                        android:background="@drawable/bg_chip_unselected"
+                        android:gravity="center"
+                        android:orientation="horizontal"
+                        android:paddingLeft="14dp"
+                        android:paddingRight="14dp"
+                        android:clickable="true"
+                        android:focusable="true">
+
+                        <ImageView
+                            android:layout_width="16dp"
+                            android:layout_height="16dp"
+                            android:layout_marginEnd="6dp"
+                            android:src="@drawable/ic_cat_personal" />
+
+                        <TextView
+                            android:id="@+id/tv_chip_personal"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Personal"
+                            android:textColor="#A3B5A9"
+                            android:textSize="13sp"
+                            android:fontFamily="@font/inter_regular" />
+
+                    </LinearLayout>
+
+                    <!-- Other chip -->
+                    <LinearLayout
+                        android:id="@+id/chip_cat_other"
+                        android:layout_width="wrap_content"
+                        android:layout_height="38dp"
+                        android:background="@drawable/bg_chip_unselected"
+                        android:gravity="center"
+                        android:orientation="horizontal"
+                        android:paddingLeft="14dp"
+                        android:paddingRight="14dp"
+                        android:clickable="true"
+                        android:focusable="true">
+
+                        <ImageView
+                            android:layout_width="16dp"
+                            android:layout_height="16dp"
+                            android:layout_marginEnd="6dp"
+                            android:src="@drawable/ic_cat_other" />
+
+                        <TextView
+                            android:id="@+id/tv_chip_other"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Other"
+                            android:textColor="#A3B5A9"
+                            android:textSize="13sp"
+                            android:fontFamily="@font/inter_regular" />
+
+                    </LinearLayout>
+
+                </LinearLayout>
+
+            </HorizontalScrollView>
+
+        </LinearLayout>
+
+        <!-- ===== SCHEDULE (Start Time + End Time) ===== -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingLeft="20dp"
+            android:paddingRight="20dp"
+            android:paddingBottom="16dp">
+
+            <!-- Label -->
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:paddingBottom="12dp">
+
+                <ImageView
+                    android:layout_width="18dp"
+                    android:layout_height="18dp"
+                    android:src="@drawable/ic_time_clock" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginLeft="8dp"
+                    android:text="Schedule"
+                    android:textColor="#FFFFFF"
+                    android:textSize="14sp"
+                    android:textStyle="bold"
+                    android:fontFamily="@font/inter_semibold" />
+
+            </LinearLayout>
+
+            <!-- Start + End time row -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <!-- Start Time -->
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:layout_marginEnd="10dp"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:paddingBottom="6dp"
+                        android:text="Start Time"
+                        android:textColor="#A3B5A9"
+                        android:textSize="11sp"
+                        android:fontFamily="@font/inter_regular" />
+
+                    <!-- Start Time picker card (tappable) -->
+                    <LinearLayout
+                        android:id="@+id/btn_start_time"
+                        android:layout_width="match_parent"
+                        android:layout_height="52dp"
+                        android:background="@drawable/bg_time_dropdown"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:paddingLeft="12dp"
+                        android:paddingRight="8dp"
+                        android:clickable="true"
+                        android:focusable="true">
+
+                        <ImageView
+                            android:layout_width="18dp"
+                            android:layout_height="18dp"
+                            android:src="@drawable/ic_time_clock"
+                            android:layout_marginEnd="8dp" />
+
+                        <TextView
+                            android:id="@+id/tv_start_time"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="10:00 AM"
+                            android:textColor="#FFFFFF"
+                            android:textSize="14sp"
+                            android:fontFamily="@font/inter_medium" />
+
+                        <!-- Dropdown arrow -->
+                        <ImageView
+                            android:layout_width="20dp"
+                            android:layout_height="20dp"
+                            android:src="@drawable/ic_arrow_right"
+                            android:rotation="90" />
+
+                    </LinearLayout>
+
+                </LinearLayout>
+
+                <!-- End Time -->
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:paddingBottom="6dp"
+                        android:text="End Time"
+                        android:textColor="#A3B5A9"
+                        android:textSize="11sp"
+                        android:fontFamily="@font/inter_regular" />
+
+                    <!-- End Time picker card (tappable) -->
+                    <LinearLayout
+                        android:id="@+id/btn_end_time"
+                        android:layout_width="match_parent"
+                        android:layout_height="52dp"
+                        android:background="@drawable/bg_time_dropdown"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:paddingLeft="12dp"
+                        android:paddingRight="8dp"
+                        android:clickable="true"
+                        android:focusable="true">
+
+                        <ImageView
+                            android:layout_width="18dp"
+                            android:layout_height="18dp"
+                            android:src="@drawable/ic_time_clock"
+                            android:layout_marginEnd="8dp" />
+
+                        <TextView
+                            android:id="@+id/tv_end_time"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="11:30 AM"
+                            android:textColor="#FFFFFF"
+                            android:textSize="14sp"
+                            android:fontFamily="@font/inter_medium" />
+
+                        <!-- Dropdown arrow -->
+                        <ImageView
+                            android:layout_width="20dp"
+                            android:layout_height="20dp"
+                            android:src="@drawable/ic_arrow_right"
+                            android:rotation="90" />
+
+                    </LinearLayout>
+
+                </LinearLayout>
+
+            </LinearLayout>
+
+            <!-- Scheduled Date Row -->
+            <LinearLayout
+                android:id="@+id/btn_scheduled_date"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:layout_marginTop="10dp"
+                android:background="@drawable/bg_time_dropdown"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingLeft="14dp"
+                android:paddingRight="12dp"
+                android:clickable="true"
+                android:focusable="true">
+
+                <ImageView
+                    android:layout_width="18dp"
+                    android:layout_height="18dp"
+                    android:src="@drawable/ic_schedule_calendar"
+                    android:layout_marginEnd="10dp" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Scheduled Date"
+                    android:textColor="#A3B5A9"
+                    android:textSize="13sp"
+                    android:fontFamily="@font/inter_regular" />
+
+                <TextView
+                    android:id="@+id/tv_scheduled_date"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:layout_marginStart="12dp"
+                    android:text="Today"
+                    android:textColor="#FFFFFF"
+                    android:textSize="14sp"
+                    android:fontFamily="@font/inter_semibold" />
+
+                <ImageView
+                    android:layout_width="16dp"
+                    android:layout_height="16dp"
+                    android:src="@drawable/ic_arrow_right"
+                    android:rotation="90" />
+            </LinearLayout>
+
+        </LinearLayout>
+
+        <!-- ===== REPEAT ===== -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingLeft="20dp"
+            android:paddingRight="20dp"
+            android:paddingBottom="16dp">
+
+            <!-- Label -->
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:paddingBottom="12dp">
+
+                <ImageView
+                    android:layout_width="18dp"
+                    android:layout_height="18dp"
+                    android:src="@drawable/ic_repeat_icon" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginLeft="8dp"
+                    android:text="Repeat"
+                    android:textColor="#FFFFFF"
+                    android:textSize="14sp"
+                    android:textStyle="bold"
+                    android:fontFamily="@font/inter_semibold" />
+
+            </LinearLayout>
+
+            <!-- Day chips: Mon Tue Wed Thu Fri Sat Sun -->
+            <LinearLayout
+                android:id="@+id/layout_day_chips"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:weightSum="7">
+
+                <TextView android:id="@+id/chip_mon"
+                    android:layout_width="0dp" android:layout_height="36dp" android:layout_weight="1"
+                    android:gravity="center" android:text="Mon"
+                    android:textSize="11sp" android:fontFamily="@font/inter_medium"
+                    android:textColor="#A3B5A9" android:background="@drawable/bg_chip_unselected"
+                    android:layout_marginEnd="4dp" android:clickable="true" android:focusable="true" />
+
+                <TextView android:id="@+id/chip_tue"
+                    android:layout_width="0dp" android:layout_height="36dp" android:layout_weight="1"
+                    android:gravity="center" android:text="Tue"
+                    android:textSize="11sp" android:fontFamily="@font/inter_medium"
+                    android:textColor="#A3B5A9" android:background="@drawable/bg_chip_unselected"
+                    android:layout_marginEnd="4dp" android:clickable="true" android:focusable="true" />
+
+                <TextView android:id="@+id/chip_wed"
+                    android:layout_width="0dp" android:layout_height="36dp" android:layout_weight="1"
+                    android:gravity="center" android:text="Wed"
+                    android:textSize="11sp" android:fontFamily="@font/inter_medium"
+                    android:textColor="#A3B5A9" android:background="@drawable/bg_chip_unselected"
+                    android:layout_marginEnd="4dp" android:clickable="true" android:focusable="true" />
+
+                <TextView android:id="@+id/chip_thu"
+                    android:layout_width="0dp" android:layout_height="36dp" android:layout_weight="1"
+                    android:gravity="center" android:text="Thu"
+                    android:textSize="11sp" android:fontFamily="@font/inter_medium"
+                    android:textColor="#A3B5A9" android:background="@drawable/bg_chip_unselected"
+                    android:layout_marginEnd="4dp" android:clickable="true" android:focusable="true" />
+
+                <TextView android:id="@+id/chip_fri"
+                    android:layout_width="0dp" android:layout_height="36dp" android:layout_weight="1"
+                    android:gravity="center" android:text="Fri"
+                    android:textSize="11sp" android:fontFamily="@font/inter_medium"
+                    android:textColor="#A3B5A9" android:background="@drawable/bg_chip_unselected"
+                    android:layout_marginEnd="4dp" android:clickable="true" android:focusable="true" />
+
+                <TextView android:id="@+id/chip_sat"
+                    android:layout_width="0dp" android:layout_height="36dp" android:layout_weight="1"
+                    android:gravity="center" android:text="Sat"
+                    android:textSize="11sp" android:fontFamily="@font/inter_medium"
+                    android:textColor="#A3B5A9" android:background="@drawable/bg_chip_unselected"
+                    android:layout_marginEnd="4dp" android:clickable="true" android:focusable="true" />
+
+                <TextView android:id="@+id/chip_sun"
+                    android:layout_width="0dp" android:layout_height="36dp" android:layout_weight="1"
+                    android:gravity="center" android:text="Sun"
+                    android:textSize="11sp" android:fontFamily="@font/inter_medium"
+                    android:textColor="#A3B5A9" android:background="@drawable/bg_chip_unselected"
+                    android:clickable="true" android:focusable="true" />
+
+            </LinearLayout>
+
+            <!-- "Every day" quick toggle -->
+            <TextView
+                android:id="@+id/tv_every_day"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:text="Every day"
+                android:textColor="#4ADE80"
+                android:textSize="13sp"
+                android:fontFamily="@font/inter_medium"
+                android:clickable="true"
+                android:focusable="true" />
+
+        </LinearLayout>
+
+        <!-- ===== REMINDER ===== -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingLeft="20dp"
+            android:paddingRight="20dp"
+            android:paddingBottom="16dp">
+
+            <!-- Label + toggle row -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:paddingBottom="4dp">
+
+                <ImageView
+                    android:layout_width="18dp"
+                    android:layout_height="18dp"
+                    android:src="@drawable/ic_bell_reminder" />
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:layout_marginLeft="8dp"
+                    android:text="Reminder"
+                    android:textColor="#FFFFFF"
+                    android:textSize="14sp"
+                    android:textStyle="bold"
+                    android:fontFamily="@font/inter_semibold" />
+
+                <!-- Toggle switch -->
+                <androidx.appcompat.widget.SwitchCompat
+                    android:id="@+id/switch_reminder"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:checked="true"
+                    app:thumbTint="#FFFFFF"
+                    app:trackTint="#4ADE80"
+                    app:trackDecorationTint="#4ADE80" />
+
+            </LinearLayout>
+
+            <!-- Subtitle -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="26dp"
+                android:paddingBottom="12dp"
+                android:text="Get notified when your task starts"
+                android:textColor="#A3B5A9"
+                android:textSize="12sp"
+                android:fontFamily="@font/inter_regular" />
+
+            <!-- Reminder time row (shown when toggle is ON) -->
+            <LinearLayout
+                android:id="@+id/layout_reminder_time_row"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:background="@drawable/bg_reminder_row"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingLeft="14dp"
+                android:paddingRight="14dp"
+                android:clickable="true"
+                android:focusable="true"
+                android:layout_marginBottom="12dp">
+
+                <ImageView
+                    android:layout_width="18dp"
+                    android:layout_height="18dp"
+                    android:src="@drawable/ic_bell_reminder"
+                    android:layout_marginEnd="10dp" />
+
+                <TextView
+                    android:id="@+id/tv_reminder_time_label"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="At task start  •  10:00 AM"
+                    android:textColor="#FFFFFF"
+                    android:textSize="13sp"
+                    android:fontFamily="@font/inter_regular" />
+
+                <ImageView
+                    android:layout_width="18dp"
+                    android:layout_height="18dp"
+                    android:src="@drawable/ic_arrow_right" />
+
+            </LinearLayout>
+
+            <!-- Customize Reminder button (outlined green pill) -->
+            <LinearLayout
+                android:id="@+id/btn_customize_reminder"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:background="@drawable/bg_btn_customize_reminder"
+                android:gravity="center"
+                android:orientation="horizontal"
+                android:clickable="true"
+                android:focusable="true">
+
+                <ImageView
+                    android:layout_width="18dp"
+                    android:layout_height="18dp"
+                    android:src="@drawable/ic_settings_gear"
+                    android:layout_marginEnd="8dp" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Customize Reminder"
+                    android:textColor="#4ADE80"
+                    android:textSize="14sp"
+                    android:textStyle="bold"
+                    android:fontFamily="@font/inter_semibold" />
+
+            </LinearLayout>
+
+        </LinearLayout>
+
+        <!-- ===== SAVE TASK BUTTON ===== -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingLeft="20dp"
+            android:paddingRight="20dp"
+            android:paddingTop="8dp"
+            android:paddingBottom="4dp">
+
+            <LinearLayout
+                android:id="@+id/btn_save_task"
+                android:layout_width="match_parent"
+                android:layout_height="56dp"
+                android:background="@drawable/bg_btn_save_task"
+                android:gravity="center"
+                android:orientation="horizontal"
+                android:clickable="true"
+                android:focusable="true">
+
+                <ImageView
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:src="@drawable/ic_check_save"
+                    android:layout_marginEnd="10dp" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Save Task"
+                    android:textColor="#101713"
+                    android:textSize="16sp"
+                    android:textStyle="bold"
+                    android:fontFamily="@font/inter_bold" />
+
+            </LinearLayout>
+
+        </LinearLayout>
+
+        <!-- ===== CANCEL TEXT ===== -->
+        <TextView
+            android:id="@+id/btn_cancel"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:gravity="center"
+            android:text="Cancel"
+            android:textColor="#4ADE80"
+            android:textSize="15sp"
+            android:fontFamily="@font/inter_medium"
+            android:clickable="true"
+            android:focusable="true" />
+
+    </LinearLayout>
+
+</androidx.core.widget.NestedScrollView>
+

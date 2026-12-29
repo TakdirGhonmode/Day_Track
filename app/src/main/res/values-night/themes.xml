@@ -1,0 +1,4 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Same dark DayTrack theme when the phone is in night mode. -->
+    <style name="Base.Theme.DayTrackFinal" parent="DayTrack.Base" />
+</resources>

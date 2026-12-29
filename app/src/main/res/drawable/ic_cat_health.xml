@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- ic_cat_health.xml — heart pulse icon for Health category -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="20dp"
+    android:height="20dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M8.96,11.4H10.72L12,8.86L14.56,13.9L15.84,11.4H17.6"
+        android:strokeColor="#E879F9"
+        android:strokeWidth="1.5"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"/>
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M6.34,5.84C3.57,8.61 3.57,13.15 6.34,15.92L12,21.58L17.66,15.92C20.43,13.15 20.43,8.61 17.66,5.84C14.89,3.07 10.35,3.07 7.58,5.84"
+        android:strokeColor="#E879F9"
+        android:strokeWidth="1.5"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"/>
+</vector>

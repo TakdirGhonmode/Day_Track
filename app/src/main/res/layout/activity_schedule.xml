@@ -1,0 +1,313 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  activity_schedule.xml — REDESIGNED Premium Schedule Screen
+  Matches reference: dark BG, green accent, timeline layout
+  
+  Sections:
+    1. Top bar: calendar icon + "My Schedule" + 3-dot overflow
+    2. Month label row: left arrow + "November 2026" + right arrow
+    3. Horizontal scrolling date strip (programmatic)
+    4. Daily Timeline label with green dot
+    5. ScrollView holding the custom timeline (not RecyclerView)
+    6. Empty state
+    7. FAB add button
+    8. Bottom navigation
+-->
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#101713"
+    android:fitsSystemWindows="false">
+
+    <!-- ===== TOP BAR ===== -->
+    <LinearLayout
+        android:id="@+id/layout_schedule_header"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:paddingLeft="20dp"
+        android:paddingRight="16dp"
+        android:paddingTop="48dp"
+        android:paddingBottom="12dp"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintLeft_toLeftOf="parent"
+        app:layout_constraintRight_toRightOf="parent">
+
+        <!-- Green calendar icon -->
+        <ImageView
+            android:layout_width="28dp"
+            android:layout_height="28dp"
+            android:src="@drawable/ic_schedule_calendar"
+            android:layout_marginEnd="10dp" />
+
+        <!-- Title -->
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="My Schedule"
+            android:textColor="#FFFFFF"
+            android:textSize="22sp"
+            android:textStyle="bold"
+            android:fontFamily="@font/inter_bold" />
+
+        <!-- 3-dot overflow -->
+        <ImageView
+            android:id="@+id/btn_schedule_menu"
+            android:layout_width="32dp"
+            android:layout_height="32dp"
+            android:src="@drawable/ic_more_vert"
+            android:clickable="true"
+            android:focusable="true"
+            android:padding="4dp" />
+
+    </LinearLayout>
+
+    <!-- ===== MONTH NAVIGATION ROW ===== -->
+    <LinearLayout
+        android:id="@+id/layout_month_nav"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center"
+        android:paddingTop="4dp"
+        android:paddingBottom="10dp"
+        app:layout_constraintTop_toBottomOf="@id/layout_schedule_header"
+        app:layout_constraintLeft_toLeftOf="parent"
+        app:layout_constraintRight_toRightOf="parent">
+
+        <!-- Previous month arrow -->
+        <ImageView
+            android:id="@+id/btn_prev_month"
+            android:layout_width="28dp"
+            android:layout_height="28dp"
+            android:src="@drawable/ic_arrow_left"
+            android:clickable="true"
+            android:focusable="true"
+            android:padding="4dp" />
+
+        <!-- Month + Year label -->
+        <TextView
+            android:id="@+id/tv_schedule_month"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="12dp"
+            android:layout_marginRight="12dp"
+            android:text="November 2026"
+            android:textColor="#FFFFFF"
+            android:textSize="14sp"
+            android:fontFamily="@font/inter_semibold" />
+
+        <!-- Next month arrow -->
+        <ImageView
+            android:id="@+id/btn_next_month"
+            android:layout_width="28dp"
+            android:layout_height="28dp"
+            android:src="@drawable/ic_arrow_right"
+            android:clickable="true"
+            android:focusable="true"
+            android:padding="4dp" />
+
+    </LinearLayout>
+
+    <!-- ===== HORIZONTAL DATE STRIP ===== -->
+    <HorizontalScrollView
+        android:id="@+id/scroll_date_strip"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:scrollbars="none"
+        android:paddingLeft="16dp"
+        android:paddingRight="16dp"
+        android:paddingBottom="12dp"
+        app:layout_constraintTop_toBottomOf="@id/layout_month_nav"
+        app:layout_constraintLeft_toLeftOf="parent"
+        app:layout_constraintRight_toRightOf="parent">
+
+        <LinearLayout
+            android:id="@+id/layout_date_strip"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal" />
+
+    </HorizontalScrollView>
+
+    <!-- ===== DAILY TIMELINE LABEL ===== -->
+    <LinearLayout
+        android:id="@+id/layout_timeline_label"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:paddingLeft="20dp"
+        android:paddingRight="20dp"
+        android:paddingBottom="8dp"
+        app:layout_constraintTop_toBottomOf="@id/scroll_date_strip"
+        app:layout_constraintLeft_toLeftOf="parent"
+        app:layout_constraintRight_toRightOf="parent">
+
+        <!-- Green clock dot -->
+        <View
+            android:layout_width="8dp"
+            android:layout_height="8dp"
+            android:layout_marginEnd="8dp"
+            android:background="@drawable/bg_timeline_dot_active" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Daily Timeline"
+            android:textColor="#FFFFFF"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:fontFamily="@font/inter_semibold" />
+
+    </LinearLayout>
+
+    <!-- ===== TIMELINE SCROLL AREA ===== -->
+    <ScrollView
+        android:id="@+id/scroll_timeline"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:overScrollMode="never"
+        android:scrollbars="none"
+        android:clipToPadding="false"
+        android:paddingBottom="80dp"
+        app:layout_constraintTop_toBottomOf="@id/layout_timeline_label"
+        app:layout_constraintLeft_toLeftOf="parent"
+        app:layout_constraintRight_toRightOf="parent"
+        app:layout_constraintBottom_toTopOf="@id/bottom_nav_schedule">
+
+        <!-- Timeline is built programmatically inside this container -->
+        <LinearLayout
+            android:id="@+id/layout_timeline_container"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical" />
+
+    </ScrollView>
+
+    <!-- ===== EMPTY STATE (shown when no tasks) ===== -->
+    <LinearLayout
+        android:id="@+id/layout_schedule_empty"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:orientation="vertical"
+        android:gravity="center"
+        android:visibility="gone"
+        app:layout_constraintTop_toBottomOf="@id/layout_timeline_label"
+        app:layout_constraintLeft_toLeftOf="parent"
+        app:layout_constraintRight_toRightOf="parent"
+        app:layout_constraintBottom_toTopOf="@id/bottom_nav_schedule">
+
+        <ImageView
+            android:layout_width="56dp"
+            android:layout_height="56dp"
+            android:src="@drawable/ic_schedule_calendar"
+            android:alpha="0.3" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:text="No tasks scheduled for this day"
+            android:textColor="#A3B5A9"
+            android:textSize="14sp"
+            android:fontFamily="@font/inter_regular" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:text="Tap + to add your first task"
+            android:textColor="#4A5D53"
+            android:textSize="12sp"
+            android:fontFamily="@font/inter_regular" />
+
+    </LinearLayout>
+
+    <!-- ===== FAB ADD TASK ===== -->
+    <com.google.android.material.floatingactionbutton.FloatingActionButton
+        android:id="@+id/fab_schedule_add"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginEnd="20dp"
+        android:layout_marginBottom="80dp"
+        android:src="@drawable/ic_add_plus"
+        android:contentDescription="Add Task"
+        app:backgroundTint="#4ADE80"
+        app:tint="#101713"
+        app:elevation="6dp"
+        app:layout_constraintRight_toRightOf="parent"
+        app:layout_constraintBottom_toTopOf="@id/bottom_nav_schedule" />
+
+    <!-- ===== BOTTOM NAVIGATION ===== -->
+    <LinearLayout
+        android:id="@+id/bottom_nav_schedule"
+        android:layout_width="0dp"
+        android:layout_height="64dp"
+        android:orientation="horizontal"
+        android:background="#0F1A14"
+        android:gravity="center_vertical"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintLeft_toLeftOf="parent"
+        app:layout_constraintRight_toRightOf="parent">
+
+        <!-- Home tab -->
+        <LinearLayout android:id="@+id/nav_tab_home"
+            android:layout_width="0dp" android:layout_height="match_parent"
+            android:layout_weight="1" android:orientation="vertical"
+            android:gravity="center" android:clickable="true" android:focusable="true">
+            <ImageView android:layout_width="22dp" android:layout_height="22dp"
+                android:src="@drawable/ic_nav_home" android:alpha="0.5" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:layout_marginTop="3dp" android:text="Home"
+                android:textColor="#A3B5A9" android:textSize="10sp"
+                android:fontFamily="@font/inter_regular" />
+        </LinearLayout>
+
+        <!-- Schedule tab (ACTIVE) -->
+        <LinearLayout android:id="@+id/nav_tab_schedule"
+            android:layout_width="0dp" android:layout_height="match_parent"
+            android:layout_weight="1" android:orientation="vertical" android:gravity="center">
+            <View android:layout_width="28dp" android:layout_height="2dp"
+                android:background="#4ADE80" android:layout_gravity="center_horizontal" />
+            <ImageView android:layout_width="22dp" android:layout_height="22dp"
+                android:layout_marginTop="2dp" android:src="@drawable/ic_nav_schedule" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:layout_marginTop="3dp" android:text="Schedule"
+                android:textColor="#4ADE80" android:textSize="10sp"
+                android:fontFamily="@font/inter_medium" />
+        </LinearLayout>
+
+        <!-- Reports tab -->
+        <LinearLayout android:id="@+id/nav_tab_reports"
+            android:layout_width="0dp" android:layout_height="match_parent"
+            android:layout_weight="1" android:orientation="vertical"
+            android:gravity="center" android:clickable="true" android:focusable="true">
+            <ImageView android:layout_width="22dp" android:layout_height="22dp"
+                android:src="@drawable/ic_nav_reports" android:alpha="0.5" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:layout_marginTop="3dp" android:text="Reports"
+                android:textColor="#A3B5A9" android:textSize="10sp"
+                android:fontFamily="@font/inter_regular" />
+        </LinearLayout>
+
+        <!-- Settings tab -->
+        <LinearLayout android:id="@+id/nav_tab_settings"
+            android:layout_width="0dp" android:layout_height="match_parent"
+            android:layout_weight="1" android:orientation="vertical"
+            android:gravity="center" android:clickable="true" android:focusable="true">
+            <ImageView android:layout_width="22dp" android:layout_height="22dp"
+                android:src="@drawable/ic_nav_settings" android:alpha="0.5" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:layout_marginTop="3dp" android:text="Settings"
+                android:textColor="#A3B5A9" android:textSize="10sp"
+                android:fontFamily="@font/inter_regular" />
+        </LinearLayout>
+
+    </LinearLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

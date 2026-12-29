@@ -1,0 +1,37 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="280dp"
+    android:height="280dp"
+    android:viewportWidth="280"
+    android:viewportHeight="280">
+
+    <!-- Deep ambient glow layer -->
+    <path
+        android:fillColor="#124ADE80"
+        android:pathData="M280,280 L100,280 C160,220 140,160 200,100 C240,60 280,80 280,120 Z" />
+
+    <!-- Wave layer 1 -->
+    <path
+        android:fillColor="#1A34D399"
+        android:pathData="M280,280 L140,280 C190,230 170,170 220,130 C260,100 280,120 280,160 Z" />
+
+    <!-- Glowing ribbon stroke 1 (main sharp highlight) -->
+    <path
+        android:strokeColor="#B04ADE80"
+        android:strokeWidth="2.5"
+        android:strokeLineCap="round"
+        android:pathData="M0,280 C50,265 110,240 160,200 C210,160 240,110 280,90" />
+
+    <!-- Glowing ribbon stroke 2 -->
+    <path
+        android:strokeColor="#504ADE80"
+        android:strokeWidth="2"
+        android:strokeLineCap="round"
+        android:pathData="M60,280 C110,270 160,245 200,210 C240,175 265,140 280,130" />
+
+    <!-- Secondary subtle deep wave -->
+    <path
+        android:strokeColor="#254ADE80"
+        android:strokeWidth="1.5"
+        android:strokeLineCap="round"
+        android:pathData="M110,280 C150,275 190,260 230,230 C260,205 275,180 280,170" />
+</vector>

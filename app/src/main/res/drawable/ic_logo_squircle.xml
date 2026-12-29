@@ -1,0 +1,18 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="36dp"
+    android:height="36dp"
+    android:viewportWidth="36"
+    android:viewportHeight="36">
+    <!-- Squircle container -->
+    <path
+        android:fillColor="#4ADE80"
+        android:pathData="M10,2 H26 A8,8 0 0,1 34,10 V26 A8,8 0 0,1 26,34 H10 A8,8 0 0,1 2,26 V10 A8,8 0 0,1 10,2 Z" />
+    <!-- Checkmark inside -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#08210F"
+        android:strokeWidth="3.2"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M10,19 L16,24 L26,12" />
+</vector>

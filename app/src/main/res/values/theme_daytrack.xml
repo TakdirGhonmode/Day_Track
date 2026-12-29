@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- Shared DayTrack dark theme. Both values/themes.xml and values-night/themes.xml inherit from this. -->
+    <style name="DayTrack.Base" parent="Theme.Material3.Dark.NoActionBar">
+        <item name="colorPrimary">@color/dt_accent</item>
+        <item name="colorOnPrimary">@color/dt_on_accent</item>
+        <item name="colorPrimaryContainer">@color/dt_accent</item>
+        <item name="colorOnPrimaryContainer">@color/dt_on_accent</item>
+        <item name="colorSecondary">@color/dt_accent</item>
+        <item name="colorOnSecondary">@color/dt_on_accent</item>
+        <item name="colorSurface">@color/dt_card</item>
+        <item name="colorOnSurface">@color/dt_text_primary</item>
+        <item name="colorSurfaceVariant">@color/dt_card_alt</item>
+        <item name="colorOnSurfaceVariant">@color/dt_text_secondary</item>
+        <item name="colorOutline">@color/dt_stroke</item>
+        <item name="colorError">@color/dt_status_missed</item>
+
+        <item name="android:colorBackground">@color/dt_background</item>
+        <item name="android:windowBackground">@color/dt_background</item>
+        <item name="android:textColorPrimary">@color/dt_text_primary</item>
+        <item name="android:textColorSecondary">@color/dt_text_secondary</item>
+        <item name="android:textColorHint">@color/dt_text_secondary</item>
+
+        <!-- Inter everywhere -->
+        <item name="android:fontFamily">@font/inter</item>
+        <item name="fontFamily">@font/inter</item>
+
+        <!-- Default component styles -->
+        <item name="materialCardViewStyle">@style/Widget.DayTrack.Card</item>
+        <item name="materialButtonStyle">@style/Widget.DayTrack.Button.Primary</item>
+    </style>
+</resources>

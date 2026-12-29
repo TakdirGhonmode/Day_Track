@@ -1,0 +1,6 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Base application theme (DayTrack is a dark-only design). -->
+    <style name="Base.Theme.DayTrackFinal" parent="DayTrack.Base" />
+
+    <style name="Theme.DayTrackFinal" parent="Base.Theme.DayTrackFinal" />
+</resources>

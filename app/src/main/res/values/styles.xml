@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- ===== Shapes ===== -->
+    <style name="ShapeAppearance.DayTrack.Card" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">@dimen/dt_card_radius</item>
+    </style>
+
+    <!-- ===== Text appearances (Inter) ===== -->
+    <style name="TextAppearance.DayTrack.Display" parent="TextAppearance.Material3.HeadlineMedium">
+        <item name="android:fontFamily">@font/inter_bold</item>
+        <item name="fontFamily">@font/inter_bold</item>
+        <item name="android:textSize">28sp</item>
+        <item name="android:textColor">@color/dt_text_primary</item>
+    </style>
+
+    <style name="TextAppearance.DayTrack.Title" parent="TextAppearance.Material3.TitleLarge">
+        <item name="android:fontFamily">@font/inter_bold</item>
+        <item name="fontFamily">@font/inter_bold</item>
+        <item name="android:textSize">22sp</item>
+        <item name="android:textColor">@color/dt_text_primary</item>
+    </style>
+
+    <style name="TextAppearance.DayTrack.Heading" parent="TextAppearance.Material3.TitleMedium">
+        <item name="android:fontFamily">@font/inter_semibold</item>
+        <item name="fontFamily">@font/inter_semibold</item>
+        <item name="android:textSize">18sp</item>
+        <item name="android:textColor">@color/dt_text_primary</item>
+    </style>
+
+    <style name="TextAppearance.DayTrack.Body" parent="TextAppearance.Material3.BodyMedium">
+        <item name="android:fontFamily">@font/inter_regular</item>
+        <item name="fontFamily">@font/inter_regular</item>
+        <item name="android:textSize">15sp</item>
+        <item name="android:textColor">@color/dt_text_primary</item>
+    </style>
+
+    <style name="TextAppearance.DayTrack.BodySecondary" parent="TextAppearance.DayTrack.Body">
+        <item name="android:textSize">14sp</item>
+        <item name="android:textColor">@color/dt_text_secondary</item>
+    </style>
+
+    <style name="TextAppearance.DayTrack.Caption" parent="TextAppearance.Material3.BodySmall">
+        <item name="android:fontFamily">@font/inter_regular</item>
+        <item name="fontFamily">@font/inter_regular</item>
+        <item name="android:textSize">12sp</item>
+        <item name="android:textColor">@color/dt_text_secondary</item>
+    </style>
+
+    <style name="TextAppearance.DayTrack.Button" parent="TextAppearance.Material3.LabelLarge">
+        <item name="android:fontFamily">@font/inter_semibold</item>
+        <item name="fontFamily">@font/inter_semibold</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:textAllCaps">false</item>
+    </style>
+
+    <style name="TextAppearance.DayTrack.Badge" parent="TextAppearance.Material3.LabelMedium">
+        <item name="android:fontFamily">@font/inter_medium</item>
+        <item name="fontFamily">@font/inter_medium</item>
+        <item name="android:textSize">12sp</item>
+    </style>
+
+    <!-- ===== Cards ===== -->
+    <style name="Widget.DayTrack.Card" parent="Widget.Material3.CardView.Filled">
+        <item name="cardBackgroundColor">@color/dt_card</item>
+        <item name="cardCornerRadius">@dimen/dt_card_radius</item>
+        <item name="cardElevation">0dp</item>
+        <item name="strokeWidth">0dp</item>
+        <item name="shapeAppearance">@style/ShapeAppearance.DayTrack.Card</item>
+    </style>
+
+    <!-- ===== Buttons ===== -->
+    <style name="Widget.DayTrack.Button.Primary" parent="Widget.Material3.Button">
+        <item name="backgroundTint">@color/dt_accent</item>
+        <item name="android:textColor">@color/dt_on_accent</item>
+        <item name="android:textAppearance">@style/TextAppearance.DayTrack.Button</item>
+        <item name="cornerRadius">@dimen/dt_button_radius</item>
+        <item name="android:minHeight">@dimen/dt_button_height</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+    </style>
+
+    <style name="Widget.DayTrack.Button.Outlined" parent="Widget.Material3.Button.OutlinedButton">
+        <item name="strokeColor">@color/dt_accent</item>
+        <item name="strokeWidth">1dp</item>
+        <item name="android:textColor">@color/dt_accent</item>
+        <item name="android:textAppearance">@style/TextAppearance.DayTrack.Button</item>
+        <item name="cornerRadius">@dimen/dt_button_radius</item>
+        <item name="android:minHeight">@dimen/dt_button_height</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+    </style>
+
+    <style name="Widget.DayTrack.Button.Danger" parent="Widget.Material3.Button.OutlinedButton">
+        <item name="strokeColor">@color/dt_status_missed</item>
+        <item name="strokeWidth">1dp</item>
+        <item name="android:textColor">@color/dt_status_missed</item>
+        <item name="android:textAppearance">@style/TextAppearance.DayTrack.Button</item>
+        <item name="cornerRadius">@dimen/dt_button_radius</item>
+        <item name="android:minHeight">@dimen/dt_button_height</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+    </style>
+
+    <!-- ===== Status badges (Completed / Pending / Missed / Rescheduled) ===== -->
+    <style name="Widget.DayTrack.Badge" parent="">
+        <item name="android:textAppearance">@style/TextAppearance.DayTrack.Badge</item>
+        <item name="android:paddingStart">12dp</item>
+        <item name="android:paddingEnd">12dp</item>
+        <item name="android:paddingTop">5dp</item>
+        <item name="android:paddingBottom">5dp</item>
+        <item name="android:gravity">center</item>
+    </style>
+
+    <style name="Widget.DayTrack.Badge.Completed">
+        <item name="android:background">@drawable/bg_badge_completed</item>
+        <item name="android:textColor">@color/dt_badge_completed_text</item>
+    </style>
+
+    <style name="Widget.DayTrack.Badge.Pending">
+        <item name="android:background">@drawable/bg_badge_pending</item>
+        <item name="android:textColor">@color/dt_badge_pending_text</item>
+    </style>
+
+    <style name="Widget.DayTrack.Badge.Missed">
+        <item name="android:background">@drawable/bg_badge_missed</item>
+        <item name="android:textColor">@color/dt_badge_missed_text</item>
+    </style>
+
+    <style name="Widget.DayTrack.Badge.Rescheduled">
+        <item name="android:background">@drawable/bg_badge_rescheduled</item>
+        <item name="android:textColor">@color/dt_badge_rescheduled_text</item>
+    </style>
+</resources>

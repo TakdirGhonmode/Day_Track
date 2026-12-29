@@ -1,0 +1,46 @@
+<resources>
+    <string name="app_name">DayTrack</string>
+    <string name="action_settings">Settings</string>
+
+    <!-- Legacy / Template Strings -->
+    <string name="first_fragment_label">First Fragment</string>
+    <string name="second_fragment_label">Second Fragment</string>
+    <string name="next">Next</string>
+    <string name="previous">Previous</string>
+    <string name="lorem_ipsum">DayTrack productivity management placeholder text.</string>
+
+    <!-- Splash Screen -->
+    <string name="splash_tagline">Plan. Execute. Improve.</string>
+
+    <!-- Onboarding Screen -->
+    <string name="onboarding_skip">Skip</string>
+    <string name="onboarding_skip_arrow">Skip ></string>
+    <string name="onboarding_brand_sub">Plan • Focus • Achieve</string>
+    <string name="onboarding_title">Take Control of Your Day</string>
+    <string name="onboarding_title_part1">Take Control of</string>
+    <string name="onboarding_title_part2">Your Day</string>
+    <string name="onboarding_description">Organize your timetable, receive reminders and track your progress.</string>
+    <string name="onboarding_get_started">Get Started</string>
+
+    <!-- Feature Cards -->
+    <string name="onboarding_feature_plan">Plan\nSmartly</string>
+    <string name="onboarding_feature_reminders">Get\nReminders</string>
+    <string name="onboarding_feature_progress">Track\nProgress</string>
+
+    <!-- Home Dashboard -->
+    <string name="home_greeting">Good morning!</string>
+    <string name="home_todays_progress">Today\'s Progress</string>
+    <string name="home_todays_tasks">Today\'s Tasks</string>
+    <string name="home_see_all">See All</string>
+    <string name="home_add_new_task">Add New Task</string>
+    <string name="home_completed">Completed</string>
+    <string name="home_pending">Pending</string>
+    <string name="home_missed">Missed</string>
+    <string name="home_rescheduled">Rescheduled</string>
+
+    <!-- Bottom Navigation -->
+    <string name="nav_home">Home</string>
+    <string name="nav_schedule">Schedule</string>
+    <string name="nav_reports">Reports</string>
+    <string name="nav_settings">Settings</string>
+</resources>
